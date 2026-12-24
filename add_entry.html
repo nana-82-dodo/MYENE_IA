@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Ajouter un mot – MYÈNÈ IA{% endblock %}
+{% block content %}
+<h1>Proposer un mot</h1><p class="muted">La proposition sera enregistrée en attente de validation.</p>
+{% if not sources %}<div class="notice error">Aucune source avec consentement accordé. Ajoute d’abord une source autorisée.</div>{% endif %}
+<form class="form-card" method="post">
+<label>Mot ou sens en français<input name="french" required></label>
+<label>Terme Galwa proposé<input name="galwa" required></label>
+<label>Explication / contexte<textarea name="explanation" rows="3"></textarea></label>
+<label>Source<select name="source_id" required><option value="">Choisir une source</option>{% for source in sources %}<option value="{{ source.id }}">{{ source.title }}</option>{% endfor %}</select></label>
+<button {% if not sources %}disabled{% endif %}>Envoyer pour validation</button>
+</form>
+{% endblock %}

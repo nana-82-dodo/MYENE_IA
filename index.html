@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Accueil – MYÈNÈ IA{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Langue • Mémoire • Patrimoine</p>
+  <h1>Préserver et transmettre le patrimoine Galwa</h1>
+  <p>Un espace de collecte, d’apprentissage et de documentation. Les contributions restent en attente tant qu’elles ne sont pas validées.</p>
+  <div class="actions">
+    <a class="button" href="{{ url_for('dictionary.index') }}">Consulter le dictionnaire</a>
+    <a class="button secondary" href="{{ url_for('expressions.index') }}">Découvrir les expressions</a>
+  </div>
+</section>
+<section class="stats">
+  <div><strong>{{ stats.words }}</strong><span>mots publiés</span></div>
+  <div><strong>{{ stats.expressions }}</strong><span>expressions publiées</span></div>
+  <div><strong>{{ stats.sources }}</strong><span>sources documentées</span></div>
+</section>
+<section class="panel">
+  <h2>Une collecte responsable</h2>
+  <p>Chaque contribution linguistique doit être liée à une source. Les contenus issus d’un témoignage oral ou d’un enregistrement nécessitent un consentement explicite avant de pouvoir être utilisés.</p>
+  <p class="muted">Cette version est un prototype fonctionnel. Elle ne contient volontairement aucune traduction Galwa inventée.</p>
+</section>
+{% endblock %}

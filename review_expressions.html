@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Validation – MYÈNÈ IA{% endblock %}
+{% block content %}
+<h1>Validation des expressions</h1><p class="muted">Prototype sans authentification : ne pas exposer cette route sur un serveur public avant d'ajouter une connexion administrateur.</p>
+{% for item in expressions %}<article class="entry-card"><h2>{{ item.french }} — {{ item.galwa }}</h2><p>{{ item.explanation }}</p><small>Source : {{ item.source_title }}</small>
+<form method="post" action="{{ url_for('expressions.decide', expression_id=item.id) }}"><input name="comment" placeholder="Commentaire de validation"><button name="decision" value="published">Publier</button> <button class="danger" name="decision" value="rejected">Rejeter</button></form></article>{% else %}<div class="empty">Aucune expression en attente.</div>{% endfor %}
+{% endblock %}

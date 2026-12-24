@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Dictionnaire – MYÈNÈ IA{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Lexique</p><h1>Dictionnaire français – Galwa</h1></div><a class="button" href="{{ url_for('dictionary.add') }}">Ajouter un mot</a></div>
+<form class="search" method="get"><input name="q" value="{{ q }}" placeholder="Rechercher un mot"><button>Rechercher</button></form>
+{% if entries %}
+<div class="table-wrap"><table><thead><tr><th>Français</th><th>Galwa</th><th>Explication</th><th>Source</th></tr></thead><tbody>
+{% for entry in entries %}<tr><td>{{ entry.french }}</td><td>{{ entry.galwa }}</td><td>{{ entry.explanation or "—" }}</td><td>{{ entry.source_title }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty">Aucun mot publié pour le moment. Les contributions doivent être validées avant leur publication.</div>{% endif %}
+{% endblock %}

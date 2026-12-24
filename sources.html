@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Sources – MYÈNÈ IA{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Documentation</p><h1>Sources et consentements</h1></div><a class="button" href="{{ url_for('sources.add') }}">Ajouter une source</a></div>
+<div class="notice">Les contributions orales et audio ne peuvent être utilisées que si le consentement est explicitement accordé.</div>
+{% for source in sources %}<article class="entry-card"><div class="page-heading"><h2>{{ source.title }}</h2><span class="status {{ source.consent }}">{{ source.consent }}</span></div><p>Type : {{ source.source_type }}{% if source.reference %} · Référence : {{ source.reference }}{% endif %}</p>{% if source.notes %}<p>{{ source.notes }}</p>{% endif %}</article>{% else %}<div class="empty">Aucune source enregistrée.</div>{% endfor %}
+{% endblock %}

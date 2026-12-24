@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Proposer une expression – MYÈNÈ IA{% endblock %}
+{% block content %}
+<h1>Proposer une expression</h1><p class="muted">La proposition sera soumise à validation.</p>
+{% if not sources %}<div class="notice error">Aucune source avec consentement accordé. Ajoute d’abord une source autorisée.</div>{% endif %}
+<form class="form-card" method="post">
+<label>Expression en français<input name="french" required></label>
+<label>Expression Galwa proposée<input name="galwa" required></label>
+<label>Contexte / explication<textarea name="explanation" rows="3"></textarea></label>
+<label>Source<select name="source_id" required><option value="">Choisir une source</option>{% for source in sources %}<option value="{{ source.id }}">{{ source.title }}</option>{% endfor %}</select></label>
+<button {% if not sources %}disabled{% endif %}>Envoyer pour validation</button>
+</form>
+{% endblock %}

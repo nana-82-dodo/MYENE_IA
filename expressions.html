@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Expressions – MYÈNÈ IA{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Apprentissage</p><h1>Expressions Galwa</h1></div><a class="button" href="{{ url_for('expressions.add') }}">Proposer une expression</a></div>
+{% for item in expressions %}<article class="entry-card"><p class="eyebrow">Français</p><h2>{{ item.french }}</h2><p class="eyebrow">Galwa</p><p class="galwa">{{ item.galwa }}</p>{% if item.explanation %}<p>{{ item.explanation }}</p>{% endif %}<small>Source : {{ item.source_title }}</small></article>{% else %}<div class="empty">Aucune expression publiée pour le moment.</div>{% endfor %}
+{% endblock %}

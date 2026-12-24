@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Ajouter une source – MYÈNÈ IA{% endblock %}
+{% block content %}
+<h1>Enregistrer une source</h1>
+<form class="form-card" method="post">
+<label>Titre / nom de la source<input name="title" required placeholder="Ex. entretien avec un locuteur"></label>
+<label>Type<select name="source_type"><option value="written">Écrit</option><option value="oral">Témoignage oral</option><option value="audio">Audio</option><option value="archive">Archive</option><option value="other">Autre</option></select></label>
+<label>Référence / lien<input name="reference" placeholder="Référence bibliographique ou lien"></label>
+<label>Consentement<select name="consent"><option value="pending">En attente</option><option value="granted">Accordé</option><option value="refused">Refusé</option></select></label>
+<label>Notes<textarea name="notes" rows="3"></textarea></label>
+<button>Enregistrer la source</button>
+</form>
+{% endblock %}
